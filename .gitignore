@@ -1,0 +1,22 @@
+# Secrets : ne jamais envoyer
+.env
+.env.*
+!.env.exemple
+
+# Base de données locale
+*.sqlite3
+*.sqlite3-journal
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+staticfiles/
+
+# Divers
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

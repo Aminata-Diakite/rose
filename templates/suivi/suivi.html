@@ -1,0 +1,37 @@
+{% extends "base_v3.html" %}{% load static rose %}
+{% block titre %}Mon suivi · Rose{% endblock %}
+{% block contenu %}
+<main class="v3-contenu">
+  <h1>Mon suivi</h1>
+  <p class="v3-resume">Liens retirés&nbsp;: <b>{{ suivi.retires }} sur {{ suivi.total }}</b>.
+    <span>{{ suivi.en_ligne }} encore en ligne · {{ suivi.dossiers }} dossier{{ suivi.dossiers|pluralize }} en cours.</span></p>
+
+  <div class="v3-dossier">
+    <div>
+      <b>Dossier pour la plainte</b>
+      <span>Pour la police (PLCC) : tous tes liens, avec les dates. Aucune image.</span>
+    </div>
+    <a class="v3-btn" href="{% url 'suivi:dossier' %}">{% icone 'list' 18 2.2 %} Préparer mon dossier</a>
+  </div>
+
+  <h2>Historique</h2>
+  {% if evenements %}
+  <ul class="v3-histo">
+    {% for e in evenements %}
+    <li>
+      <span class="quoi">{{ e.titre }}</span>
+      <span class="date">{% if e.quand|date:"Ymd" == aujourdhui %}Aujourd'hui, {{ e.quand|date:"G \h i" }}{% else %}{{ e.quand|date:"j F"|lower }}{% endif %}{% if e.detail %} · {{ e.detail }}{% endif %}</span>
+      <span class="etat {{ e.statut }}">{% if e.statut == 'retire' %}Retiré{% elif e.statut == 'en_ligne' %}En ligne{% elif e.statut == 'en_cours' %}En cours{% elif e.statut == 'signale' %}Signalé{% elif e.statut == 'bloque' %}Image bloquée{% elif e.statut == 'a_completer' %}À compléter{% endif %}</span>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="v3-vide">Rien ici pour l'instant. Quand tu signales un lien, Rose le vérifie chaque jour et note tout ici.</p>
+  {% endif %}
+
+  <form class="v3-verif" method="post" action="{% url 'suivi:verifier' %}">{% csrf_token %}
+    <button type="submit">{% icone 'search' 18 %} Vérifier maintenant</button>
+    <span>Rose vérifie aussi chaque jour.</span>
+  </form>
+</main>
+{% endblock %}

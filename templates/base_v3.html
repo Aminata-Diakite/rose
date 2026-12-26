@@ -1,0 +1,34 @@
+{% load static rose %}<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="same-origin">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#F6F1EA">
+  <title>{% block titre %}Rose{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/rose-v3.css' %}">
+  <link rel="icon" href="data:,">
+</head>
+<body class="v3{% if nav %} avec-nav{% endif %}" data-quitter="{% url 'quitter' %}"{% if DEMO_ACTIVE and user.is_authenticated %} data-demo="{% url 'demo' %}"{% endif %}>
+{% if nav %}
+<nav class="v3-nav" aria-label="Menu">
+  <a class="v3-marque" href="{% url 'accueil' %}"><img src="{% static 'img/rose-fleur.svg' %}" alt="">Rose</a>
+  <a href="{% url 'accueil' %}" class="{% if nav == 'accueil' %}on{% endif %}">{% icone 'home' 22 %}<span>Accueil</span></a>
+  <a href="{% url 'signaler:accueil' %}" class="{% if nav == 'signaler' %}on{% endif %}">{% icone 'flag' 22 %}<span>Signaler</span></a>
+  <a href="{% url 'supprimer:accueil' %}" class="{% if nav == 'supprimer' %}on{% endif %}">{% icone 'trash' 22 %}<span>Supprimer</span></a>
+  <a href="{% url 'suivi:accueil' %}" class="{% if nav == 'suivi' %}on{% endif %}">{% icone 'list' 22 %}<span>Suivi</span></a>
+  <a href="{% url 'veille:accueil' %}" class="{% if nav == 'veille' %}on{% endif %}">{% icone 'eye' 22 %}<span>Veille</span></a>
+</nav>
+{% endif %}
+<div class="v3-page">
+  <header class="v3-haut">
+    {% block gauche %}<a class="v3-marque" href="{% url 'accueil' %}"><img src="{% static 'img/rose-fleur.svg' %}" alt="">Rose</a>{% endblock %}
+    <a class="v3-quitter" href="{% url 'quitter' %}" data-quitter-btn
+       title="Quitter tout de suite (ou Échap deux fois)">{% icone 'x' 18 2.2 %}Quitter</a>
+  </header>
+  {% block contenu %}{% endblock %}
+</div>
+<script src="{% static 'js/rose.js' %}"></script>
+</body>
+</html>

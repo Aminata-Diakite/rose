@@ -1,0 +1,32 @@
+{% extends "base_v3.html" %}{% load rose %}
+{% block titre %}Démo · Rose{% endblock %}
+{% block gauche %}<a class="v3-retour" href="{% url 'accueil' %}" aria-label="Retour">{% icone 'back' 22 %}</a>{% endblock %}
+{% block contenu %}
+<main class="v3-contenu">
+  <h1>Réponses <span class="doux">simulées</span></h1>
+  <p class="v3-chapo">Touche une réponse. Rose t'emmène sur l'écran qui change.</p>
+
+  <h2>Les liens signalés</h2>
+  <div class="v3-demo">
+    <form method="post" action="{% url 'demo_action' 'retire' %}">{% csrf_token %}<button class="v3-demo-choix" type="submit"><span class="txt">Le lien a été retiré</span><span class="etat retire">Retiré</span></button></form>
+    <form method="post" action="{% url 'demo_action' 'en_ligne' %}">{% csrf_token %}<button class="v3-demo-choix" type="submit"><span class="txt">Le lien est encore en ligne</span><span class="etat en_ligne">En ligne</span></button></form>
+  </div>
+
+  <h2>La veille</h2>
+  <div class="v3-demo">
+    <form method="post" action="{% url 'demo_action' 'reapparition' %}">{% csrf_token %}<button class="v3-demo-choix" type="submit"><span class="txt">Un lien réapparaît</span><span class="etat en_ligne">Alerte</span></button></form>
+    <form method="post" action="{% url 'demo_action' 'rien' %}">{% csrf_token %}<button class="v3-demo-choix" type="submit"><span class="txt">Recherche : rien de nouveau</span><span class="etat retire">Calme</span></button></form>
+  </div>
+
+  <h2>Le dossier Take It Down / StopNCII</h2>
+  <div class="v3-demo">
+    <form method="post" action="{% url 'demo_action' 'dossier_en_cours' %}">{% csrf_token %}<button class="v3-demo-choix" type="submit"><span class="txt">Demande en cours</span><span class="etat en_cours">En cours</span></button></form>
+    <form method="post" action="{% url 'demo_action' 'dossier_bloque' %}">{% csrf_token %}<button class="v3-demo-choix" type="submit"><span class="txt">Image bloquée</span><span class="etat retire">Bloquée</span></button></form>
+    <form method="post" action="{% url 'demo_action' 'dossier_a_completer' %}">{% csrf_token %}<button class="v3-demo-choix" type="submit"><span class="txt">Il manque une information</span><span class="etat a_completer">À compléter</span></button></form>
+  </div>
+
+  <form method="post" action="{% url 'demo_action' 'zero' %}">{% csrf_token %}
+    <button class="v3-btn ligne v3-court v3-espace" type="submit">Remettre la démo comme au début</button></form>
+  <p class="v3-petit v3-espace">Raccourci : appuie 3 fois sur la touche D.</p>
+</main>
+{% endblock %}

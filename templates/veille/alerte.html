@@ -1,0 +1,25 @@
+{% extends "base_v3.html" %}{% load rose %}
+{% block titre %}Veille · Rose{% endblock %}
+{% block gauche %}<a class="v3-retour" href="{% url 'veille:accueil' %}" aria-label="Retour">{% icone 'back' 22 %}</a>{% endblock %}
+{% block contenu %}
+<main class="v3-contenu">
+  <h1>Un lien <span class="doux">est réapparu</span></h1>
+  <p class="v3-chapo">Ce n'est pas ta faute. On le signale ensemble.</p>
+  <div class="v3-pile">
+    <div>
+      <label class="v3-label" for="lien-alerte">Le lien trouvé le {{ alerte.cree_le|date:"j F" }}</label>
+      <div class="v3-saisie"><input id="lien-alerte" type="text" value="{{ alerte.url }}" readonly>
+        <button class="v3-voir" type="button" data-copier="lien-alerte"><span>Copier</span></button></div>
+    </div>
+    <form method="post" action="{% url 'signaler:accueil' %}">{% csrf_token %}
+      <input type="hidden" name="url" value="{{ alerte.url }}">
+      <input type="hidden" name="alerte" value="{{ alerte.pk }}">
+      <button class="v3-btn" type="submit">Signaler ce lien {% icone 'arrow' 18 2.2 %}</button>
+    </form>
+  </div>
+  <form method="post" action="{% url 'veille:ignorer' alerte.pk %}">{% csrf_token %}
+    <input type="hidden" name="retour" value="veille">
+    <button class="v3-lien" type="submit">Ce n'est pas moi, ignorer</button>
+  </form>
+</main>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% load static rose %}<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="same-origin">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="{% if ecran_sombre %}#141516{% else %}#F6F6F7{% endif %}">
+  <title>{% block titre %}Rose{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/rose.css' %}">
+  <link rel="icon" href="data:,">
+</head>
+<body data-quitter="{% url 'quitter' %}"{% if DEMO_ACTIVE and user.is_authenticated %} data-demo="{% url 'demo' %}"{% endif %}>
+<div class="ecran{% if ecran_sombre %} sombre{% endif %}{% if not nav %} sans-nav{% endif %}">
+  {% block fond %}<div class="fond"></div>{% endblock %}
+  <header class="top">
+    {% block gauche %}<a class="brand" href="{% url 'accueil' %}">Rose</a>{% endblock %}
+    {% if etape %}<span class="etape-haut">Étape {{ etape }} sur 3</span>{% endif %}
+    <a class="quit{% if ecran_sombre %} light{% endif %}" href="{% url 'quitter' %}" data-quitter-btn
+       title="Quitter tout de suite (ou Échap deux fois)">{% icone 'x' 14 2.4 %}Quitter</a>
+  </header>
+  {% block contenu %}{% endblock %}
+</div>
+{% if nav %}
+<nav class="nav" aria-label="Menu">
+  <a href="{% url 'accueil' %}" class="{% if nav == 'accueil' %}on{% endif %}">{% icone 'home' 22 %}<span>Accueil</span></a>
+  <a href="{% url 'signaler:accueil' %}" class="{% if nav == 'signaler' %}on{% endif %}">{% icone 'flag' 22 %}<span>Signaler</span></a>
+  <a href="{% url 'supprimer:accueil' %}" class="{% if nav == 'supprimer' %}on{% endif %}">{% icone 'trash' 22 %}<span>Supprimer</span></a>
+  <a href="{% url 'suivi:accueil' %}" class="{% if nav == 'suivi' %}on{% endif %}">{% icone 'list' 22 %}<span>Suivi</span></a>
+  <a href="{% url 'veille:accueil' %}" class="{% if nav == 'veille' %}on{% endif %}">{% icone 'eye' 22 %}<span>Veille</span></a>
+</nav>
+{% endif %}
+<script src="{% static 'js/rose.js' %}"></script>
+</body>
+</html>

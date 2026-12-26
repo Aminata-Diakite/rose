@@ -1,0 +1,29 @@
+{% extends "base_v3.html" %}{% load rose %}
+{% block titre %}Signaler · Rose{% endblock %}
+{% block gauche %}<a class="v3-retour" href="{% url 'accueil' %}" aria-label="Retour">{% icone 'back' 22 %}</a>{% endblock %}
+{% block contenu %}
+<main class="v3-contenu">
+  <h1>Signaler un lien</h1>
+  <p class="v3-chapo">Colle le lien de l'image. Rose écrit le message pour la plateforme.</p>
+  <form class="v3-pile" method="post" action="{% url 'signaler:accueil' %}">{% csrf_token %}
+    {% if alerte %}<input type="hidden" name="alerte" value="{{ alerte }}">{% endif %}
+    <div>
+      <label class="v3-label" for="url">Le lien</label>
+      <div class="v3-saisie">{% icone 'link' 18 %}<input id="url" name="url" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://…" value="{{ url_initiale }}" required>
+        <button class="v3-voir" type="button" data-coller="url">Coller</button></div>
+      {% if erreur %}<p class="v3-erreur" role="alert">{{ erreur }}</p>{% endif %}
+    </div>
+    <button class="v3-btn" type="submit">Continuer {% icone 'arrow' 18 2.2 %}</button>
+  </form>
+  <a class="v3-lien" href="{% url 'signaler:applis' %}">Pas de lien&nbsp;? C'est dans une appli (Snapchat, Instagram…)</a>
+
+  {% if a_faire %}
+  <h2>Tu avais commencé</h2>
+  <ul class="v3-histo">
+    {% for l in a_faire %}
+    <li><a class="quoi" href="{% url 'signaler:fiche' l.pk %}">{{ l.url|court:34 }}</a><span class="date">Pas encore envoyé</span><span class="etat a_completer">À finir</span></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</main>
+{% endblock %}

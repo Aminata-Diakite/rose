@@ -1,0 +1,14 @@
+{% extends "base_v3.html" %}{% load rose %}
+{% block titre %}Signaler · Rose{% endblock %}
+{% block gauche %}<a class="v3-retour" href="{% url 'signaler:accueil' %}" aria-label="Retour">{% icone 'back' 22 %}</a>{% endblock %}
+{% block contenu %}
+<main class="v3-contenu">
+  <h1>C'est dans <span class="doux">quelle appli&nbsp;?</span></h1>
+  <p class="v3-chapo">Seulement les réseaux qui travaillent avec Take It Down ou StopNCII.</p>
+  <ul class="v3-choix v3-espace">
+    {% for p in sans_lien %}
+    <li><a href="{% url 'signaler:appli' p.cle %}"><span class="txt"><b>{{ p.nom }}</b>{% if p.sous %}<span>{{ p.sous }}</span>{% endif %}</span>{% icone 'arrow' 20 %}</a></li>
+    {% endfor %}
+  </ul>
+</main>
+{% endblock %}

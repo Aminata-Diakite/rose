@@ -1,0 +1,18 @@
+{% extends "base_v3.html" %}{% load rose %}
+{% block titre %}Supprimer · Rose{% endblock %}
+{% block gauche %}<a class="v3-retour" href="{% url 'supprimer:accueil' %}" aria-label="Retour">{% icone 'back' 22 %}</a>{% endblock %}
+{% block contenu %}
+<main class="v3-contenu">
+  {% include "_etape.html" %}
+  <h1>Bloquer l'image <span class="doux">partout</span></h1>
+  <p class="v3-chapo">{{ service.age }}, c'est <b>{{ service.nom }}</b>. C'est gratuit.</p>
+  <h2>Ces réseaux bloquent l'image</h2>
+  <p class="v3-reseaux">{{ service.reseaux }}</p>
+  <p class="v3-petit">Et d'autres sites. <a href="{{ service.liste }}" target="_blank" rel="noopener noreferrer">Voir la liste officielle</a></p>
+  {% if request.session.age_supprimer != "plus18" %}{% include "_parents.html" %}{% endif %}
+  <div class="v3-pile">
+    <a class="v3-btn" href="{{ service.url }}" target="_blank" rel="noopener noreferrer">Aller sur {{ service.nom }} {% icone 'ext' 17 2 %}</a>
+    <a class="v3-btn ligne" href="{% url 'supprimer:dossier' %}">J'ai mon numéro de dossier</a>
+  </div>
+</main>
+{% endblock %}

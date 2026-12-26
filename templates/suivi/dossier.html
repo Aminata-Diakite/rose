@@ -1,0 +1,60 @@
+{% load static %}<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="same-origin">
+  <title>Dossier plainte {{ prepare_le|date:"Y-m-d" }}</title>
+  <link rel="stylesheet" href="{% static 'css/rose-dossier.css' %}">
+  <link rel="icon" href="data:,">
+</head>
+<body data-quitter="{% url 'quitter' %}">
+
+<div class="barre-outils">
+  <a class="retour" href="{% url 'suivi:accueil' %}">← Retour</a>
+  <div class="aide"><b>Ton dossier tient sur une page.</b> Appuie sur le bouton, puis choisis « Enregistrer en PDF ». Rose n'envoie rien.</div>
+  <button class="imprimer" type="button" data-imprimer>Enregistrer en PDF</button>
+  <a class="quitter" href="{% url 'quitter' %}" data-quitter-btn>Quitter</a>
+</div>
+
+<section class="feuille">
+  <h1>Diffusion d'images intimes sans accord</h1>
+  <p class="sous">Liste des liens, préparée le {{ prepare_le|date:"j F Y à H\hi" }}{% if premier_vu %}. Premier lien vu le {{ premier_vu|date:"j F Y" }}{% endif %}.
+    Victime mineure&nbsp;: {{ mineure }}. Aucune image dans ce document.</p>
+
+  {% if lignes or trouves %}
+  <table class="tableau">
+    <thead><tr><th>Lien complet</th><th>Réseau</th><th>Compte</th><th>Vu le</th><th>Retiré le</th><th>Réapparu le</th></tr></thead>
+    <tbody>
+    {% for l in lignes %}
+      <tr>
+        <td class="url">{{ l.url }}</td><td>{{ l.reseau }}</td><td>{{ l.compte|default:"—" }}</td>
+        <td>{{ l.vu_le|date:"d/m/Y H\hi" }}</td>
+        <td>{% if l.retire_le %}{{ l.retire_le|date:"d/m/Y" }}{% else %}Encore en ligne{% endif %}</td>
+        <td>{% for q in l.reapparu %}{{ q|date:"d/m/Y" }}{% if not forloop.last %}<br>{% endif %}{% empty %}—{% endfor %}</td>
+      </tr>
+    {% endfor %}
+    {% for t in trouves %}
+      <tr>
+        <td class="url">{{ t.url }}</td><td>{{ t.reseau }}</td><td>{{ t.compte|default:"—" }}</td>
+        <td>{{ t.vu_le|date:"d/m/Y H\hi" }}</td><td>Encore en ligne</td><td>Trouvé par la veille</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="petit">Aucun lien noté pour l'instant.</p>
+  {% endif %}
+
+  {% if dossiers %}
+  <h2>Demandes de blocage</h2>
+  <ul class="liste">
+    {% for d in dossiers %}<li><b>{{ d.service }}</b> : dossier n° <span class="num">{{ d.numero }}</span>, du {{ d.le|date:"d/m/Y" }} ({{ d.etat|lower }})</li>{% endfor %}
+  </ul>
+  {% endif %}
+</section>
+
+<script src="{% static 'js/rose.js' %}"></script>
+</body>
+</html>

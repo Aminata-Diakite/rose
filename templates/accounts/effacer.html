@@ -1,0 +1,18 @@
+{% extends "base_v3.html" %}{% load rose %}
+{% block titre %}Tout effacer · Rose{% endblock %}
+{% block gauche %}<a class="v3-retour" href="{% url 'accueil' %}" aria-label="Retour">{% icone 'back' 22 %}</a>{% endblock %}
+{% block contenu %}
+<main class="v3-contenu">
+  <h1>Tout <span class="doux">effacer</span></h1>
+  <p class="v3-chapo">Ton espace, tes liens, tes dossiers et ta veille disparaissent pour toujours.</p>
+  <form class="v3-pile" method="post">{% csrf_token %}
+    <div>
+      <label class="v3-label" for="code">Écris ton mot de passe pour confirmer</label>
+      <div class="v3-saisie"><input id="code" name="code" type="password" autocomplete="off" required></div>
+      {% if erreur %}<p class="v3-erreur" role="alert">{{ erreur }}</p>{% endif %}
+    </div>
+    <button class="v3-btn danger" type="submit">Tout effacer maintenant</button>
+  </form>
+  <a class="v3-lien" href="{% url 'accueil' %}">Non, revenir</a>
+</main>
+{% endblock %}

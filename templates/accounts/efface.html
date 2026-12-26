@@ -1,0 +1,12 @@
+{% extends "base_v3.html" %}{% load static %}
+{% block titre %}Rose{% endblock %}
+{% block contenu %}
+<main class="v3-entree v3-message">
+  <div class="v3-croquis"><img src="{% static 'img/croquis-rose.svg' %}" alt=""></div>
+  <div class="v3-form">
+    <h1>Tout est <span class="doux">effacé.</span></h1>
+    <p class="v3-chapo">Prends soin de toi. Rose est là si tu as besoin.</p>
+    <a class="v3-btn ligne" href="{% url 'connexion' %}">Revenir au début</a>
+  </div>
+</main>
+{% endblock %}

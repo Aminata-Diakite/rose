@@ -1,0 +1,38 @@
+{% extends "base_v3.html" %}{% load rose %}
+{% block titre %}Signaler · Rose{% endblock %}
+{% block gauche %}<a class="v3-retour" href="{% url 'signaler:accueil' %}" aria-label="Retour">{% icone 'back' 22 %}</a>{% endblock %}
+{% block contenu %}
+<main class="v3-contenu">
+  <p class="v3-petit v3-lien-court">{% icone 'link' 16 %}<span>{% if info.cle == 'autre' %}Un autre site{% else %}{{ info.nom }}{% endif %} · {{ court }}</span>
+    <input class="v3-sr" id="lien-seul" type="text" value="{{ lien.url }}" readonly aria-hidden="true" tabindex="-1">
+    <button class="v3-copier-lien" type="button" data-copier="lien-seul"><span>Copier le lien</span></button></p>
+  <h1>Trois gestes, <span class="doux">et c'est fait.</span></h1>
+  <ol class="v3-gestes">
+    <li>
+      <b>Copie le message</b>
+      {% include "signaler/_texte.html" %}
+      <a class="v3-petit" href="{% if mineure %}?age=plus18{% else %}?age=moins18{% endif %}">{% if mineure %}J'avais 18 ans ou plus{% else %}J'avais moins de 18 ans{% endif %}</a>
+    </li>
+    <li>
+      <b>Envoie-le{% if info.cle != 'autre' %} à {{ info.nom }}{% endif %}</b>
+      {% include "_parents.html" %}
+      <a class="v3-btn" href="{{ info.formulaire }}" target="_blank" rel="noopener noreferrer">Ouvrir le formulaire {% icone 'ext' 18 2 %}</a>
+    </li>
+    {% if lien.statut == 'a_faire' %}
+    <li>
+      <b>Dis-le à Rose</b>
+      <form method="post" action="{% url 'signaler:fait' lien.pk %}">{% csrf_token %}
+        <button class="v3-btn ligne" type="submit">{% icone 'check' 18 2.2 %} C'est envoyé</button>
+      </form>
+    </li>
+    {% else %}
+    <li><b>Rose suit ce lien</b><p class="v3-petit">État : <span class="etat {{ lien.statut }}">{{ lien.get_statut_display }}</span>. Rose vérifie chaque jour.</p></li>
+    {% endif %}
+  </ol>
+  {% if lien.statut == 'a_faire' %}
+  <form method="post" action="{% url 'signaler:oublier' lien.pk %}">{% csrf_token %}
+    <button class="v3-lien" type="submit">Oublier ce lien</button>
+  </form>
+  {% endif %}
+</main>
+{% endblock %}

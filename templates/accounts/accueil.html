@@ -1,0 +1,37 @@
+{% extends "base_v3.html" %}{% load static rose %}
+{% block contenu %}
+<main class="v3-contenu">
+  <div class="v3-salut">
+    <div>
+      <p class="v3-petit">{{ aujourdhui|date:"l j F"|capfirst }}</p>
+      <h1>Salut, {{ user.username|prenom }}.</h1>
+      <p class="v3-chapo">Ce n'est pas ta faute. On avance ensemble.</p>
+    </div>
+    <img class="v3-mains" src="{% static 'img/mains.png' %}" alt="">
+  </div>
+
+  <h2>De quoi as-tu besoin&nbsp;?</h2>
+  <ul class="v3-choix">
+    <li><a href="{% url 'signaler:accueil' %}">{% icone 'link' 22 %}<span class="txt"><b>Signaler un lien</b><span>Rose prépare le message.</span></span>{% icone 'arrow' 20 %}</a></li>
+    <li><a href="{% url 'supprimer:accueil' %}">{% icone 'trash' 22 %}<span class="txt"><b>Faire supprimer l'image</b><span>Partout, avec Take It Down ou StopNCII.</span></span>{% icone 'arrow' 20 %}</a></li>
+    <li><a href="{% url 'veille:accueil' %}">{% icone 'eye' 22 %}<span class="txt"><b>Surveiller mon nom</b><span>Rose cherche chaque jour.</span></span>{% icone 'arrow' 20 %}</a></li>
+  </ul>
+
+  <div class="v3-pied">
+    <form method="post" action="{% url 'deconnexion' %}">{% csrf_token %}<button type="submit">Me déconnecter</button></form>
+    <a href="{% url 'effacer' %}">Tout effacer</a>
+  </div>
+</main>
+
+{% if alerte %}
+<div class="v3-voile" data-fermer-alerte></div>
+<section class="v3-feuille alerte-fleur" role="dialog" aria-modal="true" aria-labelledby="titre-alerte">
+  <span class="poignee" aria-hidden="true"></span>
+  <img class="fleur" src="{% static 'img/rose-fleur.svg' %}" alt="">
+  <h2 id="titre-alerte">Un lien est réapparu</h2>
+  <p>Rose l'a trouvé le {{ alerte.cree_le|date:"j F" }}. Ce n'est pas ta faute. On le signale ensemble&nbsp;?</p>
+  <a class="v3-btn" href="{% url 'veille:alerte' alerte.pk %}">Voir et signaler {% icone 'arrow' 18 2.2 %}</a>
+  <form method="post" action="{% url 'veille:ignorer' alerte.pk %}">{% csrf_token %}<button class="v3-plus-tard" type="submit">Plus tard</button></form>
+</section>
+{% endif %}
+{% endblock %}

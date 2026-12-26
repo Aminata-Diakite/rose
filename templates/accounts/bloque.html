@@ -1,0 +1,11 @@
+{% extends "base_v3.html" %}{% load static %}
+{% block titre %}Rose{% endblock %}
+{% block contenu %}
+<main class="v3-entree v3-message">
+  <div class="v3-croquis"><img src="{% static 'img/croquis-rose.svg' %}" alt=""></div>
+  <div class="v3-form">
+    <h1>On fait <span class="doux">une pause.</span></h1>
+    <p class="v3-chapo">Trop d'essais. Pour te protéger, ce pseudo est bloqué 15 minutes. Réessaie un peu plus tard.</p>
+  </div>
+</main>
+{% endblock %}

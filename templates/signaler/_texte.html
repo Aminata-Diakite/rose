@@ -1,0 +1,7 @@
+{% load rose %}
+<div class="v3-msg">
+  <label class="v3-sr" for="texte">Texte du signalement</label>
+  <textarea id="texte" rows="7">{{ texte }}</textarea>
+  <button class="v3-voir" type="button" data-copier="texte">{% icone 'copy' 16 2 %} <span>Copier</span></button>
+</div>
+{% if ia %}<p class="v3-petit">Écrit par l'IA. Relis-le.</p>{% endif %}

@@ -1,0 +1,40 @@
+{% extends "base_v3.html" %}{% load static rose %}
+{% block titre %}Veille · Rose{% endblock %}
+{% block contenu %}
+<main class="v3-contenu">
+  <h1>Surveiller <span class="doux">mon nom</span></h1>
+  <p class="v3-chapo">Rose cherche chaque jour. Si l'image revient, tu le vois ici en premier.</p>
+
+  {% for a in alertes %}
+  <a class="v3-alerte-ligne" href="{% url 'veille:alerte' a.pk %}"><img src="{% static 'img/rose-fleur.svg' %}" alt=""><span><b>Un lien est réapparu.</b> Voir et signaler</span>{% icone 'arrow' 20 %}</a>
+  {% endfor %}
+
+  <p class="v3-note v3-fort">{% icone 'eye' 18 2 %}<span><b>{% if not v.active %}Rose est en pause.{% elif alertes %}Rose continue de chercher.{% else %}Rose cherche.{% endif %}</b>
+    <span>{% if v.derniere_recherche %}Dernière recherche le {{ v.derniere_recherche|date:"j F à G \h i" }}.{% else %}Prochaine recherche à {{ heure }}.{% endif %}{% if not alertes %} Rien de nouveau.{% endif %}</span></span></p>
+
+  <h2>Ce que Rose cherche</h2>
+  <ul class="v3-mots">
+    {% for p in v.pseudos %}
+    <li><span>{{ p }}</span><form method="post" action="{% url 'veille:retirer' 'pseudo' %}">{% csrf_token %}<input type="hidden" name="valeur" value="{{ p }}"><button type="submit" aria-label="Ne plus chercher {{ p }}">Retirer</button></form></li>
+    {% endfor %}
+    {% for m in v.mots_cles %}
+    <li><span>{{ m }}</span><form method="post" action="{% url 'veille:retirer' 'mot' %}">{% csrf_token %}<input type="hidden" name="valeur" value="{{ m }}"><button type="submit" aria-label="Ne plus chercher {{ m }}">Retirer</button></form></li>
+    {% endfor %}
+    {% if not v.pseudos and not v.mots_cles %}<li><span class="v3-petit">Ajoute un pseudo.</span></li>{% endif %}
+  </ul>
+  <form class="v3-ajout" method="post" action="{% url 'veille:ajouter' 'pseudo' %}">{% csrf_token %}
+    <label class="v3-sr" for="ajout">Ajouter un pseudo ou un mot</label>
+    <div class="v3-saisie">{% icone 'plus' 18 2 %}<input id="ajout" name="valeur" maxlength="60" placeholder="Un pseudo ou un mot" autocomplete="off" required>
+      <button class="v3-voir" type="submit">Ajouter</button></div>
+  </form>
+  {% if erreur %}<p class="v3-erreur" role="alert">{{ erreur }}</p>{% endif %}
+
+  <form method="post" action="{% url 'veille:reglages' %}">{% csrf_token %}
+    <h2>Comment te prévenir&nbsp;?</h2>
+    <label class="v3-reglage"><span>Me prévenir quand je me connecte</span>
+      <input type="checkbox" name="alerte_connexion" {% if v.alerte_connexion %}checked{% endif %}></label>
+    <button class="v3-btn ligne v3-court" type="submit">Enregistrer</button>
+  </form>
+  {% if DEMO_ACTIVE %}<p class="v3-petit v3-espace"><a href="{% url 'demo' %}">Réponses simulées (démo)</a></p>{% endif %}
+</main>
+{% endblock %}

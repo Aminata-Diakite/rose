@@ -1,0 +1,34 @@
+{% extends "base_v3.html" %}{% load rose %}
+{% block titre %}Supprimer · Rose{% endblock %}
+{% block gauche %}<a class="v3-retour" href="{% url 'supprimer:service' %}" aria-label="Retour">{% icone 'back' 22 %}</a>{% endblock %}
+{% block contenu %}
+<main class="v3-contenu">
+  {% include "_etape.html" %}
+  <h1>Note ton <span class="doux">numéro de dossier</span></h1>
+  <p class="v3-chapo">Rose le garde, chiffré. Personne d'autre ne le voit.</p>
+  <form class="v3-pile" method="post">{% csrf_token %}
+    <div>
+      <label class="v3-label" for="numero">Numéro {{ service.nom }}</label>
+      <div class="v3-saisie"><input id="numero" name="numero" autocomplete="off" spellcheck="false" placeholder="Ex. TID-4F8K-21Q9" required maxlength="40"></div>
+    </div>
+    {% if service.pin %}
+    <div>
+      <label class="v3-label" for="pin">Code PIN StopNCII (si tu en as un)</label>
+      <div class="v3-saisie"><input id="pin" name="pin" type="password" autocomplete="off" maxlength="20"></div>
+    </div>
+    {% endif %}
+    {% if erreur %}<p class="v3-erreur" role="alert">{{ erreur }}</p>{% endif %}
+    <button class="v3-btn" type="submit">Garder ce numéro</button>
+  </form>
+  {% if dossiers %}
+  <h2>Tes dossiers</h2>
+  <ul class="v3-histo">
+    {% for d, s in dossiers %}
+    <li><span class="quoi">{{ s.nom }} · {{ d.numero }}</span>
+      <span class="date">Noté le {{ d.cree_le|date:"j F" }}{% if d.pin %} · PIN gardé{% endif %} · <a href="{{ s.etat }}" target="_blank" rel="noopener noreferrer">Voir l'état</a></span>
+      <span class="etat {% if d.etat == 'bloque' %}retire{% elif d.etat == 'a_completer' %}a_completer{% else %}en_cours{% endif %}">{{ d.get_etat_display }}</span></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</main>
+{% endblock %}

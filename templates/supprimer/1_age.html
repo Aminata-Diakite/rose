@@ -1,0 +1,15 @@
+{% extends "base_v3.html" %}{% load rose %}
+{% block titre %}Supprimer · Rose{% endblock %}
+{% block gauche %}<a class="v3-retour" href="{% url 'accueil' %}" aria-label="Retour">{% icone 'back' 22 %}</a>{% endblock %}
+{% block contenu %}
+<main class="v3-contenu">
+  {% include "_etape.html" %}
+  <h1>Faire supprimer l'image <span class="doux">partout</span></h1>
+  <h2>Sur l'image, tu avais…</h2>
+  <ul class="v3-choix">
+    <li><a href="?age=moins18"><span class="txt"><b>Moins de 18 ans</b><span>Avec Take It Down</span></span>{% icone 'arrow' 20 %}</a></li>
+    <li><a href="?age=plus18"><span class="txt"><b>18 ans ou plus</b><span>Avec StopNCII</span></span>{% icone 'arrow' 20 %}</a></li>
+  </ul>
+  <p class="v3-note">{% icone 'phone' 18 2 %}<span>Tu ne donnes jamais ta photo à Rose.</span></p>
+</main>
+{% endblock %}

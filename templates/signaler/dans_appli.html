@@ -1,0 +1,17 @@
+{% extends "base_v3.html" %}{% load rose %}
+{% block titre %}Signaler · Rose{% endblock %}
+{% block gauche %}<a class="v3-retour" href="{% url 'signaler:applis' %}" aria-label="Retour">{% icone 'back' 22 %}</a>{% endblock %}
+{% block contenu %}
+<main class="v3-contenu">
+  <h1>Signaler sur <span class="doux">{{ info.nom }}{% if info.sous %} ({{ info.sous }}){% endif %}</span></h1>
+  <ol class="v3-gestes">
+    {% for e in info.etapes %}<li><b>{{ e }}</b></li>{% endfor %}
+    <li><b>Si on te demande pourquoi, colle ce message</b>{% include "signaler/_texte.html" %}</li>
+  </ol>
+  {% include "_parents.html" %}
+  <div class="v3-pile">
+    <a class="v3-btn" href="{% url 'supprimer:accueil' %}">Faire supprimer l'image partout {% icone 'arrow' 18 2.2 %}</a>
+  </div>
+  <a class="v3-lien" href="{{ info.formulaire }}" target="_blank" rel="noopener noreferrer">Page d'aide {{ info.nom }}</a>
+</main>
+{% endblock %}

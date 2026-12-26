@@ -1,0 +1,42 @@
+{% extends "base_v3.html" %}{% load static rose %}
+{% block contenu %}
+<main class="v3-entree">
+  <div class="v3-croquis"><img src="{% static 'img/croquis-rose.svg' %}" alt=""></div>
+  <form class="v3-form" method="post" action="{% if creer %}{% url 'inscription' %}{% else %}{% url 'connexion' %}{% endif %}" novalidate>{% csrf_token %}
+    <h1>Ici, personne ne sait <span class="doux">qui tu es.</span></h1>
+    <p class="v3-chapo">Un pseudo et un mot de passe. Jamais ton vrai nom.</p>
+
+    <div class="v3-onglets">
+      <a href="{% url 'connexion' %}"{% if not creer %} class="on" aria-current="page"{% endif %}>Se connecter</a>
+      <a href="{% url 'inscription' %}"{% if creer %} class="on" aria-current="page"{% endif %}>Créer un compte</a>
+    </div>
+
+    <div class="v3-champs">
+      <div>
+        <label class="v3-label" for="{{ form.pseudo.id_for_label }}">Pseudo</label>
+        <div class="v3-saisie">{{ form.pseudo }}</div>
+        {% for e in form.pseudo.errors %}<p class="v3-erreur">{{ e }}</p>{% endfor %}
+      </div>
+      <div>
+        <label class="v3-label" for="{{ form.code.id_for_label }}">Mot de passe</label>
+        <div class="v3-saisie">{{ form.code }}<button class="v3-voir" type="button" data-voir="{{ form.code.id_for_label }}">Voir</button></div>
+        {% for e in form.code.errors %}<p class="v3-erreur">{{ e }}</p>{% endfor %}
+      </div>
+      {% if creer %}
+      <div>
+        <label class="v3-label" for="{{ form.confirmation.id_for_label }}">Écris encore ton mot de passe</label>
+        <div class="v3-saisie">{{ form.confirmation }}</div>
+        {% for e in form.confirmation.errors %}<p class="v3-erreur">{{ e }}</p>{% endfor %}
+      </div>
+      <p class="v3-petit">Garde-le bien : personne ne peut le retrouver, même pas Rose.</p>
+      {% endif %}
+      {% if erreur %}<p class="v3-erreur" role="alert">{{ erreur }}</p>{% endif %}
+      <button class="v3-btn" type="submit">{% if creer %}Créer mon espace{% else %}Entrer{% endif %} {% icone 'arrow' 18 2.2 %}</button>
+    </div>
+    <details class="v3-video">
+      <summary>{% icone 'play' 16 2 %} Comment marche Rose ? <span class="v3-petit">Vidéo, 2 min</span></summary>
+      <video src="{% static 'video/rose-video.mp4' %}" poster="{% static 'video/rose-video-affiche.jpg' %}" controls playsinline preload="none"></video>
+    </details>
+  </form>
+</main>
+{% endblock %}
